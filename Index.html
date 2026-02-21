@@ -1,0 +1,852 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Khantil Shah — Marketing & Growth Leader</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #f7f2e8;
+    --cream-deep: #ede6d6;
+    --cream-dark: #d9cebc;
+    --navy: #0d1b3e;
+    --navy-mid: #1a2f5e;
+    --navy-light: #2a4080;
+    --gold: #b8932a;
+    --gold-light: #d4a843;
+    --text: #1c1c1c;
+    --text-mid: #4a4a4a;
+    --text-muted: #8a8070;
+    --border: #d4c9b0;
+    --white: #ffffff;
+  }
+
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--cream);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    font-weight: 400;
+    overflow-x: hidden;
+    cursor: none;
+  }
+
+  /* ── CURSOR ── */
+  .cursor {
+    width: 10px; height: 10px;
+    background: var(--navy);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9999;
+    transition: transform 0.15s ease, background 0.2s;
+  }
+  .cursor-ring {
+    width: 32px; height: 32px;
+    border: 1.5px solid rgba(13,27,62,0.35);
+    border-radius: 50%;
+    position: fixed; top: 0; left: 0;
+    pointer-events: none; z-index: 9998;
+  }
+  body:has(a:hover) .cursor { background: var(--gold); transform: scale(1.8) !important; }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 28px 72px;
+    transition: background 0.4s, padding 0.3s, box-shadow 0.3s;
+  }
+  nav.scrolled {
+    background: rgba(247,242,232,0.96);
+    padding: 18px 72px;
+    box-shadow: 0 1px 0 var(--border);
+    backdrop-filter: blur(16px);
+  }
+  .nav-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 24px; font-weight: 700;
+    color: var(--navy); text-decoration: none;
+    letter-spacing: 1px;
+  }
+  .nav-logo span { color: var(--gold); }
+  .nav-links { display: flex; gap: 40px; list-style: none; }
+  .nav-links a {
+    font-size: 12px; font-weight: 500; letter-spacing: 2px;
+    text-transform: uppercase; color: var(--text-muted); text-decoration: none;
+    transition: color 0.2s; position: relative;
+  }
+  .nav-links a::after {
+    content: ''; position: absolute; bottom: -3px; left: 0;
+    width: 0; height: 1px; background: var(--gold);
+    transition: width 0.3s ease;
+  }
+  .nav-links a:hover { color: var(--navy); }
+  .nav-links a:hover::after { width: 100%; }
+
+  /* ── HERO ── */
+  #hero {
+    min-height: 100vh;
+    display: grid;
+    grid-template-rows: 1fr auto;
+    padding: 140px 72px 80px;
+    position: relative; overflow: hidden;
+    background:
+      radial-gradient(ellipse 70% 60% at 100% 0%, rgba(13,27,62,0.06) 0%, transparent 60%),
+      radial-gradient(ellipse 50% 40% at 0% 100%, rgba(184,147,42,0.08) 0%, transparent 55%),
+      var(--cream);
+  }
+
+  .hero-ornament {
+    position: absolute;
+    top: 80px; right: 72px;
+    width: 320px; height: 320px;
+    border-radius: 50%;
+    border: 1px solid rgba(13,27,62,0.08);
+    display: flex; align-items: center; justify-content: center;
+    opacity: 0; animation: fadeIn 1.2s 0.8s ease forwards;
+  }
+  .hero-ornament::before {
+    content: '';
+    position: absolute;
+    width: 240px; height: 240px;
+    border-radius: 50%;
+    border: 1px solid rgba(13,27,62,0.06);
+  }
+  .hero-ornament::after {
+    content: '';
+    position: absolute;
+    width: 160px; height: 160px;
+    border-radius: 50%;
+    background: rgba(13,27,62,0.03);
+    border: 1px solid rgba(13,27,62,0.06);
+  }
+
+  .hero-content { align-self: center; max-width: 800px; }
+
+  .hero-eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 11px; font-weight: 600; letter-spacing: 3px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.15s ease forwards;
+  }
+  .hero-eyebrow::before {
+    content: ''; width: 40px; height: 1px; background: var(--gold);
+  }
+
+  .hero-name {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(72px, 10vw, 130px);
+    font-weight: 700;
+    line-height: 0.92;
+    color: var(--navy);
+    margin-bottom: 10px;
+    letter-spacing: -1px;
+    opacity: 0; animation: fadeUp 0.9s 0.3s ease forwards;
+  }
+
+  .hero-name-italic {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(60px, 8vw, 110px);
+    font-weight: 400;
+    font-style: italic;
+    line-height: 0.92;
+    color: var(--navy);
+    opacity: 0.25;
+    margin-bottom: 40px;
+    letter-spacing: -1px;
+    opacity: 0; animation: fadeUp 0.9s 0.45s ease forwards;
+  }
+
+  .hero-divider {
+    width: 64px; height: 2px;
+    background: var(--gold);
+    margin-bottom: 28px;
+    opacity: 0; animation: fadeUp 0.8s 0.55s ease forwards;
+  }
+
+  .hero-tagline {
+    font-size: 18px; line-height: 1.65; color: var(--text-mid);
+    max-width: 560px; font-weight: 300;
+    opacity: 0; animation: fadeUp 0.9s 0.65s ease forwards;
+    margin-bottom: 48px;
+  }
+  .hero-tagline strong { color: var(--navy); font-weight: 600; }
+
+  .hero-actions {
+    display: flex; gap: 16px; align-items: center;
+    opacity: 0; animation: fadeUp 0.9s 0.8s ease forwards;
+  }
+
+  .btn-navy {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--navy); color: var(--cream);
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 16px 32px;
+    text-decoration: none; transition: background 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-navy:hover { background: var(--navy-mid); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--navy);
+    font-size: 12px; font-weight: 600; letter-spacing: 2px;
+    text-transform: uppercase; padding: 15px 32px;
+    text-decoration: none; border: 1.5px solid var(--navy);
+    transition: background 0.2s, color 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline:hover { background: var(--navy); color: var(--cream); transform: translateY(-2px); }
+
+  /* ── STATS BAR ── */
+  .hero-stats {
+    border-top: 1px solid var(--border);
+    margin-top: 80px;
+    padding-top: 40px;
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 0;
+    opacity: 0; animation: fadeUp 0.9s 0.95s ease forwards;
+  }
+  .hero-stat {
+    padding-right: 40px;
+    border-right: 1px solid var(--border);
+  }
+  .hero-stat:last-child { border-right: none; padding-right: 0; padding-left: 40px; }
+  .hero-stat:nth-child(2), .hero-stat:nth-child(3) { padding-left: 40px; }
+  .hero-stat-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 52px; font-weight: 700;
+    color: var(--navy); line-height: 1;
+    display: block; margin-bottom: 6px;
+  }
+  .hero-stat-num span { color: var(--gold); }
+  .hero-stat-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--text-muted);
+  }
+
+  /* ── IMPACT STRIP ── */
+  #impact {
+    background: var(--navy);
+    padding: 0 72px;
+    display: flex; overflow: hidden;
+  }
+  .impact-item {
+    flex: 1; padding: 40px 0;
+    border-right: 1px solid rgba(255,255,255,0.08);
+    text-align: center;
+    transition: background 0.3s;
+  }
+  .impact-item:hover { background: rgba(255,255,255,0.03); }
+  .impact-item:last-child { border-right: none; }
+  .impact-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 48px; font-weight: 700;
+    color: var(--gold-light); display: block; line-height: 1;
+  }
+  .impact-label {
+    font-size: 11px; font-weight: 500; letter-spacing: 1.5px;
+    color: rgba(247,242,232,0.45); display: block;
+    margin-top: 6px; text-transform: uppercase;
+  }
+
+  /* ── SECTIONS ── */
+  section { padding: 120px 72px; }
+  .section-eyebrow {
+    display: flex; align-items: center; gap: 16px;
+    font-size: 10px; font-weight: 600; letter-spacing: 3.5px;
+    text-transform: uppercase; color: var(--gold);
+    margin-bottom: 20px;
+  }
+  .section-eyebrow::before { content: ''; width: 32px; height: 1px; background: var(--gold); }
+
+  .section-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5.5vw, 72px);
+    font-weight: 700; line-height: 1;
+    color: var(--navy); margin-bottom: 64px;
+    letter-spacing: -0.5px;
+  }
+  .section-heading em { font-style: italic; font-weight: 400; color: var(--text-muted); }
+
+  /* ── ABOUT ── */
+  #about { background: var(--white); border-top: 1px solid var(--border); }
+  .about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 100px; align-items: start; }
+
+  .about-text { font-size: 17px; line-height: 1.85; color: var(--text-mid); font-weight: 300; }
+  .about-text p + p { margin-top: 22px; }
+  .about-text strong { color: var(--navy); font-weight: 600; }
+
+  .about-pull {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 26px; font-style: italic; font-weight: 400;
+    color: var(--navy); line-height: 1.45;
+    border-left: 3px solid var(--gold);
+    padding-left: 28px;
+    margin: 36px 0;
+  }
+
+  .about-cards { display: flex; flex-direction: column; gap: 0; border: 1px solid var(--border); }
+  .about-card {
+    padding: 22px 28px;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.2s;
+    position: relative;
+  }
+  .about-card:last-child { border-bottom: none; }
+  .about-card:hover { background: var(--cream); }
+  .about-card-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold); margin-bottom: 6px;
+  }
+  .about-card-value { font-size: 14.5px; font-weight: 500; color: var(--navy); line-height: 1.5; }
+
+  /* ── EXPERIENCE ── */
+  #experience { background: var(--cream); border-top: 1px solid var(--border); }
+  .timeline { position: relative; }
+  .timeline::before {
+    content: ''; position: absolute; left: 0; top: 4px; bottom: 0;
+    width: 1px; background: linear-gradient(to bottom, var(--gold), var(--border) 85%, transparent);
+  }
+
+  .timeline-item {
+    padding-left: 52px; padding-bottom: 80px; position: relative;
+    opacity: 0; transform: translateY(20px);
+    transition: opacity 0.65s ease, transform 0.65s ease;
+  }
+  .timeline-item.visible { opacity: 1; transform: translateY(0); }
+  .timeline-item:last-child { padding-bottom: 0; }
+
+  .timeline-dot {
+    position: absolute; left: -6px; top: 6px;
+    width: 13px; height: 13px; border-radius: 50%;
+    background: var(--cream); border: 2px solid var(--gold);
+    box-shadow: 0 0 0 4px var(--cream);
+  }
+
+  .tl-meta { display: flex; align-items: center; gap: 16px; margin-bottom: 12px; flex-wrap: wrap; }
+  .tl-date {
+    font-size: 11px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    color: var(--gold); background: rgba(184,147,42,0.1);
+    padding: 4px 12px; border: 1px solid rgba(184,147,42,0.3);
+  }
+  .tl-company { font-size: 12px; font-weight: 500; letter-spacing: 1px; color: var(--text-muted); text-transform: uppercase; }
+
+  .tl-title {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 32px; font-weight: 700;
+    color: var(--navy); margin-bottom: 6px; line-height: 1.1; letter-spacing: -0.3px;
+  }
+  .tl-sub { font-size: 13px; color: var(--text-muted); margin-bottom: 22px; font-style: italic; }
+
+  .tl-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+  .tl-bullets li {
+    font-size: 15px; line-height: 1.65; color: var(--text-mid);
+    font-weight: 300; padding-left: 20px; position: relative;
+  }
+  .tl-bullets li::before {
+    content: ''; position: absolute; left: 0; top: 11px;
+    width: 8px; height: 1px; background: var(--gold);
+  }
+  .tl-bullets li strong { color: var(--navy); font-weight: 600; }
+
+  .tl-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 22px; }
+  .tl-tag {
+    font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase;
+    padding: 5px 14px; border: 1px solid var(--border); color: var(--text-muted);
+    background: var(--white); transition: all 0.2s;
+  }
+  .tl-tag:hover { border-color: var(--navy); color: var(--navy); background: var(--cream); }
+
+  /* ── SKILLS ── */
+  #skills { background: var(--white); border-top: 1px solid var(--border); }
+  .skills-grid {
+    display: grid; grid-template-columns: repeat(3, 1fr);
+    gap: 1px; background: var(--border);
+    border: 1px solid var(--border);
+  }
+  .skill-block {
+    background: var(--white); padding: 40px 36px;
+    transition: background 0.3s; position: relative; overflow: hidden;
+  }
+  .skill-block::before {
+    content: ''; position: absolute; top: 0; left: 0;
+    height: 3px; width: 0; background: var(--gold);
+    transition: width 0.4s ease;
+  }
+  .skill-block:hover { background: var(--cream); }
+  .skill-block:hover::before { width: 100%; }
+
+  .skill-num {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 13px; font-weight: 600; letter-spacing: 2px;
+    color: var(--gold); text-transform: uppercase; margin-bottom: 14px;
+    display: block;
+  }
+  .skill-name {
+    font-size: 13px; font-weight: 700; letter-spacing: 1.5px;
+    text-transform: uppercase; color: var(--navy); margin-bottom: 12px;
+  }
+  .skill-items { font-size: 13.5px; line-height: 1.75; color: var(--text-muted); font-weight: 300; }
+
+  /* ── CTA ── */
+  #cta {
+    background: var(--navy);
+    padding: 120px 72px;
+    position: relative; overflow: hidden;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center;
+  }
+  #cta::before {
+    content: '';
+    position: absolute; top: -100px; right: -100px;
+    width: 500px; height: 500px; border-radius: 50%;
+    border: 1px solid rgba(247,242,232,0.05);
+  }
+  #cta::after {
+    content: '';
+    position: absolute; bottom: -80px; right: 80px;
+    width: 300px; height: 300px; border-radius: 50%;
+    border: 1px solid rgba(247,242,232,0.04);
+  }
+
+  .cta-left .section-eyebrow { color: var(--gold-light); }
+  .cta-left .section-eyebrow::before { background: var(--gold-light); }
+
+  .cta-heading {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: clamp(44px, 5vw, 68px); font-weight: 700;
+    color: var(--cream); line-height: 1; letter-spacing: -0.5px;
+    margin-bottom: 24px;
+  }
+  .cta-heading em { font-style: italic; font-weight: 400; color: var(--gold-light); }
+
+  .cta-sub {
+    font-size: 16px; color: rgba(247,242,232,0.6);
+    line-height: 1.7; font-weight: 300; max-width: 400px;
+  }
+
+  .cta-right { display: flex; flex-direction: column; gap: 20px; }
+
+  .cta-card {
+    border: 1px solid rgba(247,242,232,0.12);
+    padding: 28px 32px;
+    transition: border-color 0.3s, background 0.3s;
+    position: relative;
+  }
+  .cta-card:hover { border-color: rgba(184,147,42,0.4); background: rgba(255,255,255,0.03); }
+  .cta-card-label {
+    font-size: 10px; font-weight: 600; letter-spacing: 2.5px;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 8px;
+  }
+  .cta-card-value { font-size: 15px; color: var(--cream); font-weight: 400; }
+  .cta-card-value a { color: var(--cream); text-decoration: none; }
+  .cta-card-value a:hover { color: var(--gold-light); }
+
+  .cta-buttons { display: flex; gap: 14px; margin-top: 8px; flex-wrap: wrap; }
+  .btn-cream {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: var(--cream); color: var(--navy);
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 16px 32px;
+    text-decoration: none; transition: background 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-cream:hover { background: var(--gold-light); transform: translateY(-2px); }
+  .btn-outline-cream {
+    display: inline-flex; align-items: center; gap: 10px;
+    background: transparent; color: var(--cream);
+    font-size: 12px; font-weight: 700; letter-spacing: 2px;
+    text-transform: uppercase; padding: 15px 32px;
+    text-decoration: none; border: 1.5px solid rgba(247,242,232,0.3);
+    transition: border-color 0.2s, transform 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .btn-outline-cream:hover { border-color: var(--cream); transform: translateY(-2px); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: var(--navy);
+    border-top: 1px solid rgba(247,242,232,0.08);
+    padding: 28px 72px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .footer-logo {
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 20px; font-weight: 700;
+    color: rgba(247,242,232,0.4);
+    letter-spacing: 1px;
+  }
+  .footer-logo span { color: var(--gold); }
+  .footer-copy { font-size: 12px; color: rgba(247,242,232,0.3); letter-spacing: 0.5px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a {
+    font-size: 11px; letter-spacing: 2px; text-transform: uppercase;
+    color: rgba(247,242,232,0.35); text-decoration: none; transition: color 0.2s;
+  }
+  .footer-links a:hover { color: var(--gold-light); }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(28px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+  .reveal {
+    opacity: 0; transform: translateY(22px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+  }
+  .reveal.visible { opacity: 1; transform: translateY(0); }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 1024px) {
+    nav, section, #hero, #impact, footer, #cta { padding-left: 36px; padding-right: 36px; }
+    .about-grid { grid-template-columns: 1fr; gap: 48px; }
+    #cta { grid-template-columns: 1fr; gap: 48px; }
+    .hero-stats { grid-template-columns: repeat(2, 1fr); gap: 32px; }
+    .hero-stat { padding: 0; border: none; }
+    .hero-stat:last-child { padding-left: 0; }
+    .hero-stat:nth-child(2), .hero-stat:nth-child(3) { padding-left: 0; }
+  }
+  @media (max-width: 768px) {
+    .skills-grid { grid-template-columns: 1fr 1fr; }
+    #impact { flex-wrap: wrap; padding: 0 36px; }
+    .impact-item { min-width: 45%; border-right: none; border-bottom: 1px solid rgba(255,255,255,0.08); padding: 24px 0; }
+    .nav-links { display: none; }
+    footer { flex-direction: column; gap: 12px; text-align: center; }
+  }
+  @media (max-width: 540px) {
+    .skills-grid { grid-template-columns: 1fr; }
+    .hero-stats { grid-template-columns: 1fr 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<div class="cursor" id="cursor"></div>
+<div class="cursor-ring" id="cursorRing"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="nav-logo">Khantil <span>Shah</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#experience">Experience</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#cta">Contact</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-ornament"></div>
+
+  <div class="hero-content">
+    <div class="hero-eyebrow">Mumbai, India &nbsp;·&nbsp; Open to Senior Leadership Roles</div>
+
+    <h1 class="hero-name">Khantil<br>Shah.</h1>
+    <div class="hero-name-italic">Performance. Marketing Transformation. Digital. Analytics. Leadership.</div>
+
+    <div class="hero-divider"></div>
+
+    <p class="hero-tagline">
+      <strong>Senior Performance & Digital Marketing Leader</strong> with 15+ years driving customer acquisition, revenue growth, and go-to-market strategy across Telecom, BFSI, Automobile, Real Estate, Manufacturing, and eCommerce — across India and the US.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#cta" class="btn-navy">Get In Touch</a>
+      <a href="https://www.linkedin.com/in/khantilshah/" target="_blank" class="btn-outline">↗ LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="hero-stats">
+    <div class="hero-stat">
+      <span class="hero-stat-num">15<span>+</span></span>
+      <span class="hero-stat-label">Years of Experience</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">$200<span>M</span></span>
+      <span class="hero-stat-label">Annual Paid Marketing Budget optimized</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-num">5</span>
+      <span class="hero-stat-label">Industries Spanned</span>
+    </div>
+    <div class="hero-stat">
+      <span class="hero-stat-label">Team Leadership</span>
+    </div>
+  </div>
+</section>
+
+<!-- IMPACT STRIP -->
+<div id="impact">
+  <div class="impact-item">
+    <span class="impact-num">18%</span>
+    <span class="impact-label">QoQ Conversion Uplift</span>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">30%+</span>
+    <span class="impact-label">Digital Sales Growth</span>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">15%+</span>
+    <span class="impact-label">YoY Revenue Impact</span>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">$20M</span>
+    <span class="impact-label">Monthly Paid Acquisition optimized</span>
+  </div>
+  <div class="impact-item">
+    <span class="impact-num">14%</span>
+    <span class="impact-label">eCommerce Conversion Lift</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-eyebrow">Who I Am</div>
+  <h2 class="section-heading reveal">Built for <em>growth.</em></h2>
+
+  <div class="about-grid">
+    <div>
+      <div class="about-text reveal">
+        <p>I am a <strong>senior marketing and growth leader</strong> who builds customer acquisition engines that scale. With 15+ years across India and the US, I have owned the full picture — from setting the strategy to directing the spend to proving the commercial impact.</p>
+        <p>I returned to Mumbai in 2025 after leading performance marketing at <strong>Boost Mobile (Dish Network, USA)</strong> — optimizing strategy for $20M/month in paid acquisition and leading a cross-functional team of 7 across Analytics, Data Science, and Engineering.</p>
+        <p>Before that, I spent 7 years at <strong>HDFC Bank</strong> and 4+ years at <strong>Arvind Limited</strong> — building integrated marketing programmes at national scale for some of India's most recognised brands.</p>
+      </div>
+      <blockquote class="about-pull reveal">
+        "Seeking a senior leadership mandate where marketing is a growth driver, not a support function."
+      </blockquote>
+    </div>
+
+    <div class="about-cards reveal">
+      <div class="about-card">
+        <div class="about-card-label">Currently Based</div>
+        <div class="about-card-value">Mumbai, India</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Sectors</div>
+        <div class="about-card-value">D2C · eCommerce · BFSI · Telecom · Consumer</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Education</div>
+        <div class="about-card-value">Master of Science in Data Analytics, Clark University USA (2024) · PG Digital Marketing, MICA · Business Analytics, IIIT Hyderabad · Master in Communication Studies, India</div>
+      </div>
+      <div class="about-card">
+        <div class="about-card-label">Contact</div>
+        <div class="about-card-value">Khantilshah1984@gmail.com · +91 9920083282</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-eyebrow">Career</div>
+  <h2 class="section-heading reveal">Experience <em>timeline.</em></h2>
+
+  <div class="timeline">
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-date">Oct 2024 – Dec 2025</span>
+        <span class="tl-company">Boost Mobile, USA · Dish Network</span>
+      </div>
+      <div class="tl-title">Performance Marketing & Digital Growth</div>
+      <div class="tl-sub">Prepaid telecom · 9M+ subscribers · ~$200M annual digital media investment</div>
+      <ul class="tl-bullets">
+        <li>Owned customer acquisition strategy across Paid Search, Social & SEO — directing <strong>~$20M/month</strong> in acquisition spend.</li>
+        <li>Led a <strong>7-member cross-functional growth squad</strong> (Analytics, Data Science, Engineering) setting the acquisition strategy and experimentation roadmap.</li>
+        <li>Delivered <strong>15%+ YoY revenue impact</strong> through CAC efficiency improvements, 18% QoQ conversion uplift, and sustained ROAS expansion.</li>
+        <li>Architected enterprise-scale marketing data ecosystem (Snowflake–Tableau–Adobe Analytics–GA4) — cutting decision lag by 40%.</li>
+        <li>Improved eCommerce conversion by <strong>14%</strong> through structured CRO programme and purchase journey redesign.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">Paid Media</span><span class="tl-tag">Growth Strategy</span>
+        <span class="tl-tag">Team Leadership</span><span class="tl-tag">CRO</span><span class="tl-tag">MarTech</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-date">Aug 2018 – Dec 2022</span>
+        <span class="tl-company">Arvind Limited, India · Lalbhai Group</span>
+      </div>
+      <div class="tl-title">Senior Manager — Marketing & Growth Strategy</div>
+      <div class="tl-sub">₹7,000+ Cr conglomerate · ₹5+ Cr marketing budget · 4-member team · 5 agency partners</div>
+      <ul class="tl-bullets">
+        <li>Served as strategic marketing authority — owning brand positioning and digital growth strategy across a diversified B2B and B2C portfolio.</li>
+        <li>Drove <strong>30%+ growth in digital-led sales</strong> and 7% overall revenue expansion through integrated brand and performance initiatives.</li>
+        <li>Spearheaded GTM for <strong>India's first anti-viral fabric</strong> — integrating PR, paid media, influencer, and digital for a high-profile national launch.</li>
+        <li>Scaled digital presence with 10+ conversion-optimised web platforms and implemented ROI measurement frameworks across the portfolio.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">GTM Strategy</span><span class="tl-tag">Brand Leadership</span>
+        <span class="tl-tag">Digital Growth</span><span class="tl-tag">Agency Management</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-date">Aug 2011 – Jul 2018</span>
+        <span class="tl-company">HDFC Bank, India</span>
+      </div>
+      <div class="tl-title">Manager — Marketing & Corporate Communications</div>
+      <div class="tl-sub">India's largest private sector bank · 7 years · National scale campaigns</div>
+      <ul class="tl-bullets">
+        <li>Shaped integrated marketing and communications strategy — driving brand authority at national scale across earned, owned, and paid channels.</li>
+        <li>Advised C-suite on executive communications, thought leadership, and narrative strategy across media and owned platforms.</li>
+        <li>Built and led the digital marketing and social media function, and directed national campaigns across ATL, BTL, digital, and PR.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">Integrated Marketing</span><span class="tl-tag">Brand Strategy</span>
+        <span class="tl-tag">Digital Marketing</span><span class="tl-tag">BFSI</span>
+      </div>
+    </div>
+
+    <div class="timeline-item">
+      <div class="timeline-dot"></div>
+      <div class="tl-meta">
+        <span class="tl-date">Dec 2009 – Jul 2011</span>
+        <span class="tl-company">MullenLowe Lintas Group, India</span>
+      </div>
+      <div class="tl-title">Manager — Client Servicing</div>
+      <div class="tl-sub">Tata Motors · Kotak Life · Raymond · Suzuki · Muthoot Finance</div>
+      <ul class="tl-bullets">
+        <li>Strategic account lead translating business objectives into integrated marketing strategies for marquee Indian brands.</li>
+        <li>Directed digital marketing strategy, content programmes, and end-to-end campaign delivery.</li>
+      </ul>
+      <div class="tl-tags">
+        <span class="tl-tag">Campaign Strategy</span><span class="tl-tag">Client Leadership</span><span class="tl-tag">Digital</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-eyebrow">Capabilities</div>
+  <h2 class="section-heading reveal">Skills & <em>tools.</em></h2>
+
+  <div class="skills-grid">
+    <div class="skill-block reveal">
+      <span class="skill-num">01</span>
+      <div class="skill-name">Paid Media</div>
+      <div class="skill-items">Google Ads · Meta Ads · YouTube · Display & Programmatic · Search & Shopping Campaigns</div>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-num">02</span>
+      <div class="skill-name">SEO & Content</div>
+      <div class="skill-items">Technical SEO · On-page Optimisation · GEO · Keyword Strategy · Content Marketing</div>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-num">03</span>
+      <div class="skill-name">CRO & Experimentation</div>
+      <div class="skill-items">A/B Testing · Landing Page Optimisation · Funnel Analysis · User Journey Mapping</div>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-num">04</span>
+      <div class="skill-name">GTM & Campaigns</div>
+      <div class="skill-items">Product Launches · Integrated Campaigns · Influencer & PR-led GTM · Omnichannel Execution</div>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-num">05</span>
+      <div class="skill-name">Marketing Analytics</div>
+      <div class="skill-items">GA4 · Adobe Analytics · Tableau · Snowflake · Attribution Modelling · CAC & LTV Tracking</div>
+    </div>
+    <div class="skill-block reveal">
+      <span class="skill-num">06</span>
+      <div class="skill-name">Leadership</div>
+      <div class="skill-items">Cross-functional Teams · Agency Management · C-suite Partnering · Budget Ownership · P&L Impact</div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section id="cta">
+  <div class="cta-left">
+    <div class="section-eyebrow">Open to Opportunities</div>
+    <h2 class="cta-heading reveal">Let's build<br><em>something big.</em></h2>
+    <p class="cta-sub reveal">Looking for a senior marketing leadership role in India where growth is the mandate — not an afterthought. Let's talk.</p>
+    <div class="cta-buttons reveal" style="margin-top:40px;">
+      <a href="mailto:Khantilshah1984@gmail.com" class="btn-cream">✉ &nbsp;Email Me</a>
+      <a href="https://www.linkedin.com/in/khantilshah/" target="_blank" class="btn-outline-cream">↗ &nbsp;LinkedIn</a>
+    </div>
+  </div>
+
+  <div class="cta-right reveal">
+    <div class="cta-card">
+      <div class="cta-card-label">Email</div>
+      <div class="cta-card-value"><a href="mailto:Khantilshah1984@gmail.com">Khantilshah1984@gmail.com</a></div>
+    </div>
+    <div class="cta-card">
+      <div class="cta-card-label">Phone</div>
+      <div class="cta-card-value">+91 9920083282</div>
+    </div>
+    <div class="cta-card">
+      <div class="cta-card-label">LinkedIn</div>
+      <div class="cta-card-value"><a href="https://www.linkedin.com/in/khantilshah/" target="_blank">linkedin.com/in/khantilshah</a></div>
+    </div>
+    <div class="cta-card">
+      <div class="cta-card-label">Location</div>
+      <div class="cta-card-value">Mumbai, India · Open to hybrid & in-office roles</div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo">Khantil <span>Shah</span></div>
+  <div class="footer-copy">© 2026 · Senior Marketing Leader</div>
+  <div class="footer-links">
+    <a href="mailto:Khantilshah1984@gmail.com">Email</a>
+    <a href="https://www.linkedin.com/in/khantilshah/" target="_blank">LinkedIn</a>
+    <a href="#hero">Top ↑</a>
+  </div>
+</footer>
+
+<script>
+  // Custom cursor
+  const cursor = document.getElementById('cursor');
+  const ring = document.getElementById('cursorRing');
+  let mx = 0, my = 0, rx = 0, ry = 0;
+  document.addEventListener('mousemove', e => {
+    mx = e.clientX; my = e.clientY;
+    cursor.style.transform = `translate(${mx - 5}px, ${my - 5}px)`;
+  });
+  function animateRing() {
+    rx += (mx - rx - 16) * 0.1;
+    ry += (my - ry - 16) * 0.1;
+    ring.style.transform = `translate(${rx}px, ${ry}px)`;
+    requestAnimationFrame(animateRing);
+  }
+  animateRing();
+
+  // Nav scroll
+  window.addEventListener('scroll', () => {
+    document.getElementById('nav').classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // Scroll reveal
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal, .timeline-item').forEach((el, i) => {
+    if (el.classList.contains('timeline-item')) el.style.transitionDelay = `${i * 0.1}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
